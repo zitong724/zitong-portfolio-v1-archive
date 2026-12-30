@@ -1,0 +1,3 @@
+/* EU zero-to-one detail page: shared detail-layout styles, only brand-specific overrides here */
+.eu-detail { --hero-blue: #0c4099; }
+.detail-header .eu-detail-meta { margin-top: 0; margin-bottom: 13px; font-size: 10px; letter-spacing: .09em; color: var(--accent); }
