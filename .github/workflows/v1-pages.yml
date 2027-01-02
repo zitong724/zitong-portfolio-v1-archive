@@ -1,0 +1,27 @@
+name: Publish V1 snapshot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v1-pages.yml', 'site-snapshot/**']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare archived website
+        run: |
+          cp -R site-snapshot/zitong-portfolio _site
+          sed -i 's|/zitong-portfolio/|/zitong-portfolio-v1-archive/|g' _site/index.html _site/assets/*.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
